@@ -40,6 +40,9 @@ export function makeApp({ ledgerPath, mandatePath, examplePath = join(ROOT, "con
 
   return async (req, res) => {
     const url = new URL(req.url, "http://localhost");
+    // Never shown inside another site's page, so no page can hide these screens and trick a click on Approve.
+    res.setHeader("x-frame-options", "DENY");
+    res.setHeader("content-security-policy", "frame-ancestors 'none'");
     // Local only. A Host that isn't this machine means another site is reaching in through DNS tricks.
     if (!LOCAL_HOST.test(req.headers.host || "")) return send(res, 403, "This app only answers on localhost.", "text/plain; charset=utf-8");
     // Every form that changes something must come from these screens, not from a page on another site.

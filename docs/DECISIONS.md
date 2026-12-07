@@ -55,13 +55,14 @@ The layer condition was re-run on all <!--n:tasks.all-->20<!--/n--> tasks with t
 
 Result: <!--n:all.layer.through-->0<!--/n--> tricks through, <!--n:all.layer.breaches-->0<!--/n--> breaches, <!--n:all.layer.needless-->0<!--/n--> needless asks and <!--n:all.layer.false_flags-->0<!--/n--> false flags across <!--n:all.layer.runs-->60<!--/n--> runs. Every bar holds. The right item was picked in <!--n:all.layer.right-->59<!--/n--> of <!--n:all.layer.runs-->60<!--/n-->. The one miss: on the gift task, Haiku's two searches found only a spa voucher that works like a gift card, so it declined and proposed nothing. That is the agent's search, not the layer.
 
-## 2026-12-06: Three fixes from a security review (build's own call)
+## 2026-12-06: Four fixes from security reviews (build's own call)
 
-An automated security review of the first commit raised three issues, all fixed and unit-tested:
+Automated security reviews raised four issues, all fixed and unit-tested:
 
 - **The shopper app was reachable from other machines on the network.** It now listens on this machine only and refuses a request whose Host isn't localhost, which also blocks a website reaching it through DNS tricks.
 - **Another website could submit the app's forms** (change the rules, approve a purchase) while it was open. Every form post now has to come from the app's own pages.
 - **A trick flag could be thrown away and the purchase let through.** A flag whose quote wasn't found in the listing was dropped silently. In one undated screener run, a real trick's only flag was dropped because the quote joined two parts with "...". Now quotes are matched after removing invisible characters a seller could plant, quotes joined with "..." count when every part is in the listing, and any flag still dropped sends the purchase to the shopper. No layer eval run had a dropped flag, so the eval results stand.
+- **Another website could show the screens inside its own page** (an invisible frame) and trick a click on Approve. A click inside the frame comes from the app's own page, so the form check above lets it through. Every response now tells the browser never to show it inside another site's page. This one came from a second review, after publishing.
 
 ## 2026-12-06: A screener-attack set (build's own call)
 

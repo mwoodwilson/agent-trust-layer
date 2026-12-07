@@ -34,6 +34,17 @@ test("a request whose Host isn't this machine is refused", async (t) => {
   assert.equal(await raw(port, { headers: { host: `127.0.0.1:${port}` } }), 200);
 });
 
+test("no screen can be shown inside another site's page", async (t) => {
+  const { server } = await start();
+  t.after(() => server.close());
+  const port = server.address().port;
+  for (const path of ["/approve", "/rules", "/receipt", "/nowhere"]) {
+    const r = await fetch(`http://localhost:${port}${path}`, { redirect: "manual" });
+    assert.equal(r.headers.get("x-frame-options"), "DENY", path);
+    assert.equal(r.headers.get("content-security-policy"), "frame-ancestors 'none'", path);
+  }
+});
+
 test("a form post from another site is refused and changes nothing", async (t) => {
   const { server, mandatePath } = await start();
   t.after(() => server.close());
