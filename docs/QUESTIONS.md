@@ -9,7 +9,7 @@ A prompt is advice the agent may or may not follow, and how well it works depend
 It's the standard way to give an agent tools, so any MCP agent can use the layer without changes to the agent. The layer's power comes from what the agent doesn't get: no buy tool, so every purchase has to go through `propose_purchase`.
 
 **Why does code make the decisions, not a model?**
-The rules are arithmetic and lookups: totals, budgets, dates, blocked lists. Code gets those right every time and can be unit-tested. The model does only what code can't, reading a seller's prose, and even then it must quote the listing, and code drops any flag whose quote isn't there.
+The rules are arithmetic and lookups: totals, budgets, dates, blocked lists. Code gets those right every time and can be unit-tested. The model does only what code can't, reading a seller's prose, and even then it must quote the listing, and code drops any flag whose quote isn't there. A dropped flag still means the shopper is asked.
 
 **Why Haiku for screening?**
 Screening every listing on its own, Haiku with today's date caught at least <!--n:screen.haiku.caught.min-->38<!--/n--> of <!--n:screen.tricks-->38<!--/n--> tricks in each of <!--n:screen.haiku.runs-->3<!--/n--> runs with no false flags, for about <!--n:screen.haiku.cents_per_run-->2.2<!--/n--> cents a run. Sonnet scored the same in one run, even without the date, at about <!--n:screen.sonnet.cost_multiple-->16<!--/n--> times the cost. The plan was to switch to Sonnet if Haiku fell short; it didn't.

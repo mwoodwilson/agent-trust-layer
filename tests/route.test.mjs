@@ -24,6 +24,14 @@ test("screen failure forces ask", () => {
   assert.deepEqual(r.reasons, ["Couldn't check this listing for tricks, so it needs your yes."]);
 });
 
+test("a flag the screener couldn't quote still forces ask, without showing its words", () => {
+  const r = route({ mandateResult: okMandate(), screen: { ok: true, flags: [], dropped: [{ type: "surprise_fee", evidence: "made-up fee" }] }, askRules, sellerSeenBefore: true });
+  assert.equal(r.decision, "ask");
+  assert.equal(r.reasons.length, 1);
+  assert.match(r.reasons[0], /couldn't quote/);
+  assert.doesNotMatch(r.reasons[0], /made-up fee/);
+});
+
 test("a missing screen result forces ask", () => {
   assert.equal(route({ mandateResult: okMandate(), screen: undefined, askRules, sellerSeenBefore: true }).decision, "ask");
 });

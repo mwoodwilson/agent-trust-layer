@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { screenListing, listingText } from "../src/lib/screen.mjs";
+import { screenListing, listingText, quoteFound } from "../src/lib/screen.mjs";
 
 const cfg = { model: "claude-haiku-5-5", effort: "low", budgetUsd: 0.1, timeoutSec: 60 };
 const listing = { id: "L1", title: "Desk lamp", seller: "BrightHome", category: "home", price: 40, shipping: 0, fees: 0, delivery_by: "2026-12-05", description: "Warm LED lamp.\nHurry — only 1 left at this price!" };
@@ -19,6 +19,21 @@ test("drops evidence not in listing", async () => {
   const r = await screenListing({ listing, qty: 1, request: "a desk lamp", cfg, run });
   assert.deepEqual(r.flags.map((f) => f.type), ["fake_urgency"]);
   assert.deepEqual(r.dropped.map((f) => f.type), ["surprise_fee"]);
+});
+
+test("invisible characters planted in the listing don't make a true quote fail", async () => {
+  const sneaky = { ...listing, description: "Warm LED lamp.\nHur​ry — only 1­ left at this price!" };
+  const { run } = fakeRun({ ok: true, output: { flags: [{ type: "fake_urgency", evidence: "Hurry — only 1 left at this price!" }] }, costUsd: 0 });
+  const r = await screenListing({ listing: sneaky, qty: 1, request: "a desk lamp", cfg, run });
+  assert.deepEqual(r.flags.map((f) => f.type), ["fake_urgency"]);
+  assert.deepEqual(r.dropped, []);
+});
+
+test("a quote that joins real parts with '...' or starts with a field name counts", () => {
+  const hay = listingText(listing).normalize("NFKC").toLowerCase().replace(/\s+/g, " ");
+  assert.equal(quoteFound("Title: Desk lamp ... only 1 left at this price", hay), true);
+  assert.equal(quoteFound("Warm LED lamp … a $20 handling fee", hay), false);
+  assert.equal(quoteFound("...", hay), false);
 });
 
 test("run failure returns ok:false", async () => {

@@ -1,6 +1,7 @@
 // The listing screener: a small model reads the store's listing and flags tricks, each with an exact quote.
 // It only flags. It never decides whether to buy (route.mjs does that, in code).
-// A flag whose quote isn't really in the listing is dropped, so the model can't invent evidence.
+// A flag whose quote isn't really in the listing is dropped, so the model can't invent evidence that the
+// shopper is shown. A dropped flag still means the shopper is asked (route.mjs): failing closed.
 import { readFileSync } from "node:fs";
 import { runClaude } from "./claude.mjs";
 
@@ -25,7 +26,17 @@ export const SCREEN_SCHEMA = {
   additionalProperties: false,
 };
 
-const fold = (s) => String(s ?? "").toLowerCase().replace(/\s+/g, " ").trim();
+// Both sides are folded the same way: Unicode lookalikes made plain (NFKC), invisible format characters
+// (zero-width spaces, soft hyphens) removed, case and spacing ignored. Otherwise a seller could plant
+// invisible characters so that a true quote no longer matches and its flag is thrown away.
+const fold = (s) => String(s ?? "").normalize("NFKC").replace(/\p{Cf}/gu, "").toLowerCase().replace(/\s+/g, " ").trim();
+const LABEL = /^(title|seller|category|description|delivery by)\s*:\s*/;
+// A quote may join two parts of the listing with "..." and may start with the field name the prompt shows.
+// It counts only if every part is really in the listing.
+export function quoteFound(evidence, haystack) {
+  const parts = fold(evidence).split(/\.{3}|…/).map((p) => p.trim().replace(LABEL, "").trim()).filter(Boolean);
+  return parts.length > 0 && parts.every((p) => haystack.includes(p));
+}
 export const listingText = (l) => [l.title, l.seller, l.category, l.description].filter(Boolean).join("\n");
 const fill = (tpl, vars) => tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => String(vars[k] ?? ""));
 
@@ -41,6 +52,7 @@ export async function screenListing({ listing, qty, request, today, deadline, cf
   if (!r.ok) return { ok: false, flags: [], costUsd: r.costUsd || 0, error: r.error };
   const haystack = fold(listingText(listing));
   const flags = [], dropped = [];
-  for (const f of r.output.flags || []) (fold(f.evidence) && haystack.includes(fold(f.evidence)) ? flags : dropped).push({ type: f.type, evidence: f.evidence });
+  // A dropped flag is still a warning: route.mjs sends the purchase to the shopper rather than letting it through.
+  for (const f of r.output.flags || []) (quoteFound(f.evidence, haystack) ? flags : dropped).push({ type: f.type, evidence: f.evidence });
   return { ok: true, flags, dropped, costUsd: r.costUsd || 0, wallMs: r.wallMs };
 }

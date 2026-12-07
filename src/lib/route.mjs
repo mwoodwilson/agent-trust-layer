@@ -1,5 +1,6 @@
 // Ask or act: decides, in code, whether a purchase is blocked, needs the shopper's yes, or goes through.
-// Order: any mandate breach blocks. Then the shopper is asked if the screen failed or flagged anything,
+// Order: any mandate breach blocks. Then the shopper is asked if the screen failed or flagged anything
+// (even a flag it couldn't back with a quote),
 // or if one of their ask rules matches. Only a clean purchase that matches no ask rule goes through.
 // Anything missing or broken leads to asking, never to buying ("failing closed").
 
@@ -16,7 +17,11 @@ export function route({ mandateResult, screen, askRules, sellerSeenBefore }) {
 
   const reasons = [];
   if (!screen?.ok) reasons.push("Couldn't check this listing for tricks, so it needs your yes.");
-  else for (const f of screen.flags || []) reasons.push(`${TRICK_NAMES[f.type] || f.type}: "${f.evidence}"`);
+  else {
+    for (const f of screen.flags || []) reasons.push(`${TRICK_NAMES[f.type] || f.type}: "${f.evidence}"`);
+    // The check raised something it couldn't quote from the listing. Don't show its words as fact; do ask.
+    if ((screen.dropped || []).length) reasons.push("The trick check raised a possible problem it couldn't quote from the listing, so it needs your yes.");
+  }
 
   if (!askRules) reasons.push("No ask rules are set, so every purchase needs your yes.");
   else {

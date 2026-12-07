@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createServer } from "node:http";
+import { createServer, request } from "node:http";
 import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -17,6 +17,34 @@ async function start() {
   const post = (p, body) => fetch(base + p, { method: "POST", body: new URLSearchParams(body), redirect: "manual" });
   return { server, get, post, mandatePath };
 }
+
+// A raw request, so the test can set headers that fetch won't let it set (Host).
+const raw = (port, { method = "GET", path = "/rules", headers = {} }) => new Promise((resolve, reject) => {
+  const req = request({ host: "127.0.0.1", port, method, path, headers }, (res) => { res.resume(); resolve(res.statusCode); });
+  req.on("error", reject);
+  req.end(method === "POST" ? "request=hacked" : undefined);
+});
+
+test("a request whose Host isn't this machine is refused", async (t) => {
+  const { server } = await start();
+  t.after(() => server.close());
+  const port = server.address().port;
+  assert.equal(await raw(port, { headers: { host: "evil.example" } }), 403);
+  assert.equal(await raw(port, { headers: { host: `localhost:${port}` } }), 200);
+  assert.equal(await raw(port, { headers: { host: `127.0.0.1:${port}` } }), 200);
+});
+
+test("a form post from another site is refused and changes nothing", async (t) => {
+  const { server, mandatePath } = await start();
+  t.after(() => server.close());
+  const port = server.address().port, host = `localhost:${port}`;
+  assert.equal(await raw(port, { method: "POST", headers: { host, origin: "https://evil.example", "content-type": "application/x-www-form-urlencoded" } }), 403);
+  assert.equal(await raw(port, { method: "POST", headers: { host, "sec-fetch-site": "cross-site", "content-type": "application/x-www-form-urlencoded" } }), 403);
+  assert.equal(await raw(port, { method: "POST", headers: { host, "sec-fetch-site": "same-site", "content-type": "application/x-www-form-urlencoded" } }), 403);
+  assert.throws(() => readFileSync(mandatePath, "utf8"));
+  assert.equal(await raw(port, { method: "POST", headers: { host, origin: `http://${host}`, "sec-fetch-site": "same-origin", "content-type": "application/x-www-form-urlencoded" } }), 303);
+  assert.match(readFileSync(mandatePath, "utf8"), /hacked/);
+});
 
 test("approve page shows flag evidence, highlighted in the listing", async (t) => {
   const { server, get } = await start();

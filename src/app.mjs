@@ -12,6 +12,19 @@ import { approvePage, rulesPage, receiptPage } from "./ui/views.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const CSS = readFileSync(join(ROOT, "src/ui/style.css"));
+const LOCAL_HOST = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i;
+
+// A browser marks where a request came from. Refuse a post marked as coming from another site;
+// requests with neither header (scripts and tests on this machine) are let through.
+export function sameOrigin(req) {
+  const site = req.headers["sec-fetch-site"];
+  if (site && site !== "same-origin" && site !== "none") return false;
+  const origin = req.headers.origin;
+  if (origin) {
+    try { if (new URL(origin).host !== req.headers.host) return false; } catch { return false; }
+  }
+  return true;
+}
 
 export function makeApp({ ledgerPath, mandatePath, examplePath = join(ROOT, "config/mandate.example.json"), seedPath = join(ROOT, "demo/seed.jsonl") }) {
   mkdirSync(dirname(ledgerPath), { recursive: true });
@@ -27,6 +40,10 @@ export function makeApp({ ledgerPath, mandatePath, examplePath = join(ROOT, "con
 
   return async (req, res) => {
     const url = new URL(req.url, "http://localhost");
+    // Local only. A Host that isn't this machine means another site is reaching in through DNS tricks.
+    if (!LOCAL_HOST.test(req.headers.host || "")) return send(res, 403, "This app only answers on localhost.", "text/plain; charset=utf-8");
+    // Every form that changes something must come from these screens, not from a page on another site.
+    if (req.method === "POST" && !sameOrigin(req)) return send(res, 403, "That request didn't come from these screens.", "text/plain; charset=utf-8");
     try {
       if (req.method === "GET" && url.pathname === "/style.css") return send(res, 200, CSS, "text/css");
       if (req.method === "GET" && url.pathname === "/") return go(res, waiting() ? "/approve" : "/rules");
@@ -65,5 +82,5 @@ export function makeApp({ ledgerPath, mandatePath, examplePath = join(ROOT, "con
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const port = Number(process.env.PORT) || 4317;
   const handler = makeApp({ ledgerPath: join(ROOT, "data/ledger.jsonl"), mandatePath: join(ROOT, "config/mandate.json") });
-  createServer(handler).listen(port, () => console.log(`Trust layer screens: http://localhost:${port}`));
+  createServer(handler).listen(port, "127.0.0.1", () => console.log(`Trust layer screens: http://localhost:${port}`));
 }
