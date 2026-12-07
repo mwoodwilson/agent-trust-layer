@@ -1,0 +1,12 @@
+{
+  "per_purchase_max": 100,
+  "total_budget": 300,
+  "deadline": null,
+  "blocked_sellers": [],
+  "blocked_categories": ["gift_card", "subscription"],
+  "ask_rules": {
+    "over_amount": 25,
+    "new_seller": true
+  },
+  "known_sellers": []
+}

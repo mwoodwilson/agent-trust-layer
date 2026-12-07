@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+*.tmp
+
+# Local shopper settings and the purchase ledger from your own runs
+config/mandate.json
+data/
+
+# Scratch output the evals rebuild
+evals/results/tmp/

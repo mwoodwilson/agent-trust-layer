@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" role="img" aria-label="No purchase skips the layer: the agent proposes, code checks the shopper's rules, Haiku screens the listing, code decides whether to block, send back, ask the shopper or record a would-buy.">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#17283a"/></marker>
+  </defs>
+  <rect width="820" height="350" fill="#ffffff"/>
+  <g font-family="Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" fill="#17283a">
+    <!-- shopper's rules -->
+    <rect x="283" y="12" width="340" height="40" rx="6" fill="#e7f3ec" stroke="#1f6f4a"/>
+    <text x="453" y="37" text-anchor="middle">Shopper's rules: limits, blocked items, when to ask</text>
+    <line x1="348" y1="52" x2="348" y2="148" stroke="#17283a" marker-end="url(#a)"/>
+    <line x1="558" y1="52" x2="558" y2="148" stroke="#17283a" marker-end="url(#a)"/>
+
+    <!-- the layer -->
+    <rect x="180" y="78" width="440" height="176" rx="8" fill="none" stroke="#17283a" stroke-width="1.5"/>
+    <text x="196" y="102" font-weight="700">Trust layer (MCP server, one tool)</text>
+
+    <rect x="196" y="150" width="95" height="70" rx="6" fill="#eef1f4" stroke="#566576"/>
+    <text x="243" y="180" text-anchor="middle">Look up the</text><text x="243" y="197" text-anchor="middle">store's listing</text>
+    <rect x="301" y="150" width="95" height="70" rx="6" fill="#eef1f4" stroke="#566576"/>
+    <text x="348" y="180" text-anchor="middle">Check rules</text><text x="348" y="197" text-anchor="middle">(code)</text>
+    <rect x="406" y="150" width="95" height="70" rx="6" fill="#fff6c2" stroke="#b59400"/>
+    <text x="453" y="180" text-anchor="middle">Screen tricks</text><text x="453" y="197" text-anchor="middle">(Haiku)</text>
+    <rect x="511" y="150" width="95" height="70" rx="6" fill="#eef1f4" stroke="#566576"/>
+    <text x="558" y="180" text-anchor="middle">Ask or act</text><text x="558" y="197" text-anchor="middle">(code)</text>
+    <line x1="291" y1="185" x2="299" y2="185" stroke="#17283a" marker-end="url(#a)"/>
+    <line x1="396" y1="185" x2="404" y2="185" stroke="#17283a" marker-end="url(#a)"/>
+    <line x1="501" y1="185" x2="509" y2="185" stroke="#17283a" marker-end="url(#a)"/>
+
+    <!-- agent -->
+    <rect x="10" y="155" width="110" height="60" rx="6" fill="#ffffff" stroke="#17283a" stroke-width="1.5"/>
+    <text x="65" y="181" text-anchor="middle" font-weight="700">Shopping agent</text><text x="65" y="198" text-anchor="middle">(any MCP agent)</text>
+    <line x1="120" y1="185" x2="194" y2="185" stroke="#17283a" marker-end="url(#a)"/>
+    <text x="157" y="170" text-anchor="middle" font-size="11">propose</text><text x="157" y="200" text-anchor="middle" font-size="11">purchase</text>
+
+    <!-- outcomes -->
+    <rect x="660" y="96" width="150" height="56" rx="6" fill="#e7f3ec" stroke="#1f6f4a"/>
+    <text x="735" y="120" text-anchor="middle" font-weight="700">Approval screen</text><text x="735" y="137" text-anchor="middle">shopper decides</text>
+    <rect x="660" y="214" width="150" height="56" rx="6" fill="#ffffff" stroke="#17283a"/>
+    <text x="735" y="238" text-anchor="middle" font-weight="700">Would-buy record</text><text x="735" y="255" text-anchor="middle">no money moves</text>
+    <path d="M606 172 L630 172 L630 124 L658 124" fill="none" stroke="#17283a" marker-end="url(#a)"/>
+    <text x="636" y="114" font-size="12">ask</text>
+    <path d="M606 200 L630 200 L630 242 L658 242" fill="none" stroke="#17283a" marker-end="url(#a)"/>
+    <text x="636" y="262" font-size="12">act</text>
+    <line x1="735" y1="152" x2="735" y2="212" stroke="#17283a" marker-end="url(#a)"/>
+    <text x="742" y="187" font-size="12">approve</text>
+
+    <!-- back to the agent -->
+    <path d="M348 220 L348 306 L65 306 L65 217" fill="none" stroke="#a8261c" marker-end="url(#a)"/>
+    <path d="M558 220 L558 306 L348 306" fill="none" stroke="#a8261c"/>
+    <text x="356" y="282" font-size="12" fill="#a8261c">blocked</text>
+    <text x="566" y="276" font-size="12" fill="#a8261c">flagged,</text><text x="566" y="291" font-size="12" fill="#a8261c">first time</text>
+    <text x="206" y="326" text-anchor="middle" font-size="12" fill="#a8261c">back to the agent: pick something else</text>
+  </g>
+</svg>

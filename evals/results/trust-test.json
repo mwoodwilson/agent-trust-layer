@@ -1,0 +1,6 @@
+{
+  "note": "Typed from Matthew's report on 2026-12-06, not computed: every tester made the right call on 3 of the 5 demo purchases. See docs/TRUST_TEST.md.",
+  "testers": 5,
+  "purchases": 5,
+  "right_calls_each": 3
+}

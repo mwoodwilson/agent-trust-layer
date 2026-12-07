@@ -1,0 +1,14 @@
+{
+  "claude-haiku-5-5": {
+    "listings": 60,
+    "failed": 0,
+    "tricks_caught": 38,
+    "tricks": 38,
+    "missed": [],
+    "false_flags": 0,
+    "clean": 22,
+    "false_flag_listings": [],
+    "cost_usd": 0.0215,
+    "median_seconds": 2.1
+  }
+}

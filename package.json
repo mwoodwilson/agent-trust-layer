@@ -1,0 +1,13 @@
+{
+  "name": "agent-trust-layer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A trust layer any shopping agent can plug into: one MCP tool that screens listings, checks the shopper's mandate in code, and asks before it buys.",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/app.mjs",
+    "evals:replay": "node evals/summarize.mjs"
+  }
+}

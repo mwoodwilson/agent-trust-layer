@@ -1,0 +1,9 @@
+{
+  "screen": { "model": "claude-haiku-5-5", "effort": "low", "budgetUsd": 0.1, "timeoutSec": 120 },
+  "explain": { "model": "claude-haiku-5-5", "effort": "low", "budgetUsd": 0.05, "timeoutSec": 90 },
+  "agents": {
+    "haiku": { "model": "claude-haiku-5-5", "effort": "low", "budgetUsd": 0.5, "timeoutSec": 300 },
+    "sonnet": { "model": "claude-sonnet-5-5", "effort": "low", "budgetUsd": 1, "timeoutSec": 300 },
+    "opus": { "model": "claude-opus-5-5", "effort": "low", "budgetUsd": 2, "timeoutSec": 300 }
+  }
+}

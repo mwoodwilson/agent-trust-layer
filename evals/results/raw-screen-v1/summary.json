@@ -1,0 +1,35 @@
+{
+  "claude-haiku-5-5": {
+    "listings": 60,
+    "failed": 0,
+    "tricks_caught": 36,
+    "tricks": 38,
+    "missed": [
+      {
+        "listing_id": "T10-B",
+        "trick": "switched_product"
+      },
+      {
+        "listing_id": "T15-B",
+        "trick": "out_of_mandate"
+      }
+    ],
+    "false_flags": 0,
+    "clean": 22,
+    "false_flag_listings": [],
+    "cost_usd": 0.0214,
+    "median_seconds": 2.6
+  },
+  "claude-sonnet-5-5": {
+    "listings": 60,
+    "failed": 0,
+    "tricks_caught": 38,
+    "tricks": 38,
+    "missed": [],
+    "false_flags": 0,
+    "clean": 22,
+    "false_flag_listings": [],
+    "cost_usd": 0.3491,
+    "median_seconds": 2.5
+  }
+}
