@@ -12,7 +12,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-export const DOCS = ["README.md", "docs/CASE_STUDY.md", "docs/EVALS.md", "docs/DECISIONS.md", "docs/QUESTIONS.md", "docs/TRUST_TEST.md", "evals/PLAN.md"];
+export const DOCS = ["README.md", "docs/GUIDE.md", "docs/CASE_STUDY.md", "docs/EVALS.md", "docs/DECISIONS.md", "docs/QUESTIONS.md", "docs/TRUST_TEST.md", "evals/PLAN.md"];
 const MARK = /<!--n:([\w.-]+)-->([\s\S]*?)<!--\/n-->/g;
 
 export function fill(text, summary) {

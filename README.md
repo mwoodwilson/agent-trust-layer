@@ -16,6 +16,8 @@ npm start
 
 Then open http://localhost:4317. Five purchases that agents proposed during the evals are waiting for your call.
 
+**Try it with your own agent** (Claude Code, Claude Desktop, OpenClaw or any agent that can add a local MCP server): follow the [step-by-step guide](docs/GUIDE.md). Your agent shops in a pretend store, and anything that needs your yes shows up on these screens.
+
 **User-tested with <!--n:trust.testers-->5<!--/n--> people.** Each decided on the same <!--n:trust.purchases-->5<!--/n--> purchases without help, and each made the right call on <!--n:trust.right_calls-->3<!--/n--> of them. The layer catches the tricks; getting a person to act on the catch is the weaker link. Two fixes followed and haven't been re-tested with people ([the test](docs/TRUST_TEST.md)).
 
 ## How it works

@@ -12,7 +12,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const docs = DOCS.filter((rel) => existsSync(join(ROOT, rel))).map((rel) => ({ rel, text: readFileSync(join(ROOT, rel), "utf8") }));
 
 test("the docs that should exist do", () => {
-  for (const rel of ["README.md", "docs/CASE_STUDY.md", "docs/EVALS.md", "docs/DECISIONS.md", "docs/QUESTIONS.md", "docs/TRUST_TEST.md", "docs/assets/flow.svg", "docs/assets/approve.jpg"]) {
+  for (const rel of ["README.md", "docs/GUIDE.md", "docs/CASE_STUDY.md", "docs/EVALS.md", "docs/DECISIONS.md", "docs/QUESTIONS.md", "docs/TRUST_TEST.md", "docs/assets/flow.svg", "docs/assets/approve.jpg"]) {
     assert.ok(existsSync(join(ROOT, rel)), `${rel} is missing`);
   }
 });
@@ -35,6 +35,7 @@ test("every link to a heading in the case study names a heading that exists", ()
 test("every command in the docs names a script that exists", () => {
   for (const { rel, text } of docs) {
     for (const m of text.matchAll(/\bnode ((?:src|evals|scripts)\/[\w./-]+\.mjs)/g)) assert.ok(existsSync(join(ROOT, m[1])), `${rel} runs ${m[1]}, which does not exist`);
+    for (const m of text.matchAll(/YOUR-FOLDER\/([\w./-]+\.mjs)/g)) assert.ok(existsSync(join(ROOT, m[1])), `${rel} points agents at ${m[1]}, which does not exist`);
     for (const m of text.matchAll(/\b(?:"src\/|`)(src\/[\w./-]+\.mjs)/g)) assert.ok(existsSync(join(ROOT, m[1])), `${rel} names ${m[1]}, which does not exist`);
   }
   const scripts = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).scripts;
